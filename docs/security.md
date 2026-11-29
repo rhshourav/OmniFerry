@@ -54,6 +54,32 @@ rule for the program, including the old installer's `OmniFerry` rule and any *bl
 Windows Firewall policy store, managed with `netsh advfirewall`: no registry values are written by hand. The installer
 records only a marker (`HKCU\Software\OmniFerry\FirewallRules`) so the uninstaller knows whether to ask for permission.
 
+### Explorer right-click menu
+
+**Send with OmniFerry** is static registry data under `HKEY_CURRENT_USER\Software\Classes` (no administrator rights, nothing
+system-wide): `*\shell\OmniFerry` (files), `Directory\shell\OmniFerry` (folders) and the shared submenu
+`OmniFerry.SendMenu`. The app rewrites the submenu when you pair, unpair or rename a device, and at start-up (which also
+repairs the commands if the program was moved). The installer, or **Settings > Right-click menu in Explorer**, turns it on
+and off (`--shell-install` / `--shell-remove`); uninstalling deletes the three keys directly.
+
+* **Commands carry only validated ids.** An entry runs `OmniFerry.exe --send <all|device id> "<path>"`. The id must be 16
+  lowercase hex characters; a device *name* (typed on someone else's device) is only ever a label: printable characters,
+  at most 60, `&` doubled so it cannot become a hotkey.
+* **One instance, one pipe.** Explorer starts one process per selected file, so a launch hands its request to the running
+  app over a local pipe (or starts the app). On Windows a named mutex (`Local\OmniFerry-single-instance`, per login
+  session) decides who is the first instance, and the pipe is restricted to the current user, so another account on the
+  same PC cannot make your app send files. Requests are one JSON line each and are **untrusted input**: unknown commands,
+  a target that is not `all` or a device id, relative paths, empty or oversized lists (more than 5000 paths, or a path
+  over 4096 characters) are dropped.
+* **What this does and does not add.** Anything that can run as you can already run `OmniFerry.exe --send` or ask the app
+  over the pipe: a process running as you can therefore send files to your paired devices, exactly as it could by running
+  the program. And a paired device that has *Accept from paired devices automatically* on receives them without a prompt:
+  that is what pairing means (see *Identity and trust*). Only paired devices are ever targets; an unpaired device cannot be
+  chosen from the menu, and a send to a device whose identity differs from the one you paired with is refused (the same
+  fingerprint pinning as every other send).
+* **Offline devices.** A send to a paired device that is not online is queued with the device's *identity only* (no
+  address), so it can only ever be delivered to a device that proves that identity.
+
 ### Marking a network Private
 
 *Check connection* can run `OmniFerry.exe --network-private "<adapter>"` elevated, which calls

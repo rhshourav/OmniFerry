@@ -39,6 +39,7 @@ flowchart LR
 | `discovery.py`, `ble.py` | peer discovery |
 | `webserver.py`, `web_ui.py` | browser gateway |
 | `clipboard.py` | event-driven clipboard sync |
+| `shellmenu.py` | Explorer right-click menu: the registry entries, `--send` / `--show` parsing, and the wire format used to hand a launch to the running app |
 | `core.py` | wires services to the UI, settings reactions, autostart, one gateway link per network (`web_urls`) |
 | `config.py` | settings and trust store (atomic JSON writes) |
 | `ui/` | theme tokens (presets and any custom accent), spring motion, widgets, cards, pages, colour picker, tray, popups |
