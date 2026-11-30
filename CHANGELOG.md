@@ -3,6 +3,9 @@
 Release notes are taken from the matching `## [<platform> X.Y.Z]` section (windows, android, linux) when that platform is released.
 Write user-facing text only: this file is published to the public repository.
 
+## [windows 3.0.1] - 2026-11-30
+- Stability and maintenance improvements.
+
 ## [windows 0.1.1] - 2026-11-16
 - Stability and maintenance improvements.
 
