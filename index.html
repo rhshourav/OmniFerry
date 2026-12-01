@@ -44,7 +44,7 @@ nav{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;
 nav b{font-weight:650;letter-spacing:-.02em;display:flex;gap:8px;align-items:center}
 nav .l{font-size:14px;color:var(--mut);transition:color .2s}nav .l:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;line-height:1.2;font-family:inherit;position:relative;overflow:hidden;transition:transform .35s var(--spring),box-shadow .3s;border:0;cursor:pointer;color:var(--ink)}
-.btn.p{background:linear-gradient(135deg,#9a88ff,#6fb0ff);color:#fff;box-shadow:0 12px 30px -10px rgba(122,104,240,.8)}
+.btn.p{background:linear-gradient(135deg,#6a55e6,#2f6fd6);color:#fff;box-shadow:0 12px 30px -10px rgba(74,63,200,.7)}
 .btn.g{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(20px)}
 .btn.s{padding:8px 16px;font-size:14px}
 .btn:hover{transform:translateY(-2px) scale(1.04)}.btn:active{transform:scale(.96)}
@@ -130,9 +130,6 @@ h2{font-size:clamp(2rem,4.6vw,3.4rem);letter-spacing:-.04em;line-height:1.05;fon
 .dl{margin:60px auto 0;max-width:1072px;padding:64px 28px;text-align:center;border-radius:40px;background:linear-gradient(135deg,#d8ccff,#c6e4ff 45%,#bff2de);border:1px solid var(--line);position:relative;overflow:hidden;color:#1d1d2b}
 .dl h2{margin:auto}.dl p{margin:14px auto 28px;max-width:32em;color:#46465a}
 .dl .btn.g{color:#1d1d2b}
-.plat{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:14px;color:#46465a}
-.plat span{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.55)}
-.plat .soon{background:linear-gradient(100deg,rgba(255,255,255,.55) 40%,#fff 50%,rgba(255,255,255,.55) 60%);background-size:250%;animation:shift 3s linear infinite}
 details{border-bottom:1px solid var(--line);padding:20px 4px}
 summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
@@ -173,14 +170,31 @@ nav .l.on::after{transform:scale(1)}
 .tl li::before{content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;border:2px solid var(--acc);background:var(--bg);transition:background .4s,box-shadow .4s}
 .tl.in li::before{background:var(--acc);box-shadow:0 0 0 6px rgba(122,104,240,.16)}
 .tl h3{font-size:20px;letter-spacing:-.02em}.tl p{color:var(--mut);font-size:15px;margin-top:4px;max-width:52ch}
-.dl .apk{border:0;padding:0;margin-top:26px}.dl summary{justify-content:center;font-size:15px}.dl summary::after{color:#4a3fb0}
-.apk ul{list-style:none;padding:0;display:grid;gap:8px;margin:14px auto 0;max-width:30em;text-align:left}
-.apk a{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.6);font-size:14px;transition:transform .35s var(--spring),background .2s}
-.apk a:hover{transform:translateX(4px);background:#fff}.apk a span{color:#46465a;text-align:right}
 :root{interpolate-size:allow-keywords}
 details::details-content{block-size:0;overflow:clip;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
 details[open]::details-content{block-size:auto}
-@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-bottom:60px}.stage{margin:20px 14px 40px}.grid{grid-template-columns:1fr 1fr}.c,.c.w{grid-column:span 2}.steps{grid-template-columns:1fr}nav .l{display:none}nav{gap:14px}.ph{right:-8px}.chip.b{left:-8px}}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:34px auto 0;max-width:920px;text-align:left;align-items:start}
+.pl{display:grid;gap:10px;padding:22px;border-radius:28px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.7);transition:box-shadow .4s}
+.pl h3{font-size:22px;letter-spacing:-.03em;line-height:1.2}.pl>small{color:#46465a;font-size:14px;margin:-6px 0 6px}
+.pl.me{box-shadow:0 0 0 2px #4a3fb0,0 24px 44px -24px rgba(74,63,176,.6)}
+.pl.me h3::after{content:"Your device";margin-left:10px;padding:3px 10px;border-radius:99px;background:#4a3fb0;color:#fff;font-size:11px;font-weight:600;letter-spacing:0;vertical-align:middle}
+.dlr{display:flex;gap:8px;align-items:stretch}
+.dlr a{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:2px 12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.66);transition:transform .35s var(--spring),box-shadow .3s}
+.dlr a:hover{transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(60,40,140,.55)}
+.dlr b{font-weight:650}.dlr em{font-style:normal;font-size:13px;color:#46465a;font-variant-numeric:tabular-nums}
+.dlr small{grid-column:1/3;font-size:13px;line-height:1.35;color:#46465a}
+.dlr a::after{content:"\2193";grid-column:3;grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(122,104,240,.14);color:#3b2fa8;font-weight:700;transition:transform .35s var(--spring),background .3s}
+.dlr a:hover::after{transform:translateY(3px);background:rgba(122,104,240,.28)}
+.dlr.rec a{background:linear-gradient(135deg,#6a55e6,#2f6fd6);color:#fff;box-shadow:0 14px 30px -14px rgba(60,50,200,.75)}
+.dlr.rec em,.dlr.rec small{color:#fff}.dlr.rec a::after{background:rgba(255,255,255,.22);color:#fff}
+.cp{flex:none;padding:0 12px;border-radius:14px;border:1px dashed rgba(29,29,43,.3);background:transparent;color:#2f2f42;font-family:inherit;font-weight:600;font-size:12px;cursor:pointer;transition:background .2s,transform .35s var(--spring)}
+.cp:hover{background:rgba(255,255,255,.7)}.cp:active{transform:scale(.94)}
+.cp.ok{border-style:solid;border-color:#1f9d76;background:#dff7ec;color:#16543f;animation:pop2 .45s var(--spring)}
+@keyframes pop2{40%{transform:scale(1.12)}}
+.js .dl .dlr{opacity:0;translate:0 14px}
+.js .dl.in .dlr{opacity:1;translate:none;transition:opacity .6s var(--ease),translate .6s var(--ease);transition-delay:calc(.35s + var(--n,0)*80ms)}
+.vf{font-size:14px}.vf a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-bottom:60px}.stage{margin:20px 14px 40px}.grid{grid-template-columns:1fr 1fr}.c,.c.w{grid-column:span 2}.steps{grid-template-columns:1fr}nav .l{display:none}nav{gap:14px}.pf{grid-template-columns:1fr}.pl.me{order:-1}.pl{padding:16px}.dl{padding:48px 14px}.ph{right:-8px}.chip.b{left:-8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;translate:none;scale:none}}
 </style>
 </head>
@@ -193,7 +207,7 @@ details[open]::details-content{block-size:auto}
   <b><span aria-hidden="true">⛴️</span>OmniFerry</b>
   <a class="l" href="#features">Features</a><a class="l" href="#new">What's new</a><a class="l" href="#how">How it works</a><a class="l" href="#security">Security</a><a class="l" href="#faq">Help</a>
   <button type="button" class="btn g" id="th" aria-label="Toggle light and dark theme">☾</button>
-  <a class="btn p s" href="https://github.com/rhshourav/OmniFerry/releases/latest" data-dl>Download</a>
+  <a class="btn p s" href="https://github.com/rhshourav/OmniFerry/releases/download/aw-v3.0.1/OmniFerry-Setup-3.0.1-x64.exe" data-k="-x64.exe">Download</a>
 </nav>
 
 <main>
@@ -202,11 +216,11 @@ details[open]::details-content{block-size:auto}
     <h1><span class="l" style="--i:0">Send anything.</span><span class="l gr" style="--i:1">Skip the cloud.</span></h1>
     <p class="sub">OmniFerry moves files and clipboard between your Windows PC and Android phone over your own Wi-Fi. Devices find each other, transfers survive interruptions, and nothing touches a server.</p>
     <div class="cta">
-      <a class="btn p" href="https://github.com/rhshourav/OmniFerry/releases/latest" data-dl>Download for Windows</a>
+      <a class="btn p" href="https://github.com/rhshourav/OmniFerry/releases/download/aw-v3.0.1/OmniFerry-Setup-3.0.1-x64.exe" data-k="-x64.exe">Download for Windows</a>
       <a class="btn g" href="#get">Get the Android app</a>
       <a class="btn g" href="https://github.com/rhshourav/OmniFerry">View on GitHub</a>
     </div>
-    <p class="note">Free. No account. Windows 10 and 11, and Android 10 or newer. <span id="ver"></span></p>
+    <p class="note">Free. No account. Windows 10 and 11, and Android 10 or newer. <span id="ver">Version 3.0.1.</span></p>
   </div>
 
   <div class="stage" id="stage" aria-hidden="true">
@@ -291,10 +305,13 @@ details[open]::details-content{block-size:auto}
   </div>
   <div class="dl rv" id="get">
     <h2>Ready when you are.</h2>
-    <p>Run the installer (no administrator needed). Prefer no installer? Each release also has a portable zip. Check the download against SHA256SUMS.txt if you like. <code id="sum" style="display:block;font-size:12px;margin-top:6px;word-break:break-all"></code></p>
-    <a class="btn p" href="https://github.com/rhshourav/OmniFerry/releases/latest" data-dl>Download for Windows</a> <a class="btn p" href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="universal">Download for Android</a> <a class="btn g" href="https://github.com/rhshourav/OmniFerry/issues/new/choose">Share feedback</a>
-    <details class="apk"><summary>Which Android file do I need?</summary><ul><li><a href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="arm64-v8a"><b>arm64-v8a</b><span>Nearly every modern phone</span></a></li><li><a href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="armeabi-v7a"><b>armeabi-v7a</b><span>Older 32-bit ARM phones</span></a></li><li><a href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="x86_64"><b>x86_64</b><span>Emulators, Chromebooks, some tablets</span></a></li><li><a href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="x86"><b>x86</b><span>Old 32-bit Intel devices and emulators</span></a></li><li><a href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="universal"><b>universal</b><span>Any phone, larger. Pick this if unsure</span></a></li></ul></details>
-    <div class="plat"><span>Windows 10 / 11</span><span>Android 10 or newer</span></div>
+    <p>Every build of the latest release lives here. Pick your device, and copy a checksum if you want to verify the file first.</p>
+    <div class="pf">
+      <div class="pl" id="pw"><h3>Windows</h3><small>Windows 10 and 11</small><div class="dlr rec" data-k="-x64.exe" style="--n:0"><a href="https://github.com/rhshourav/OmniFerry/releases/download/aw-v3.0.1/OmniFerry-Setup-3.0.1-x64.exe"><b>Installer</b><em class="sz">132.5 MB</em><small>Recommended. No administrator needed.</small></a><button class="cp" type="button" data-h="4ff7a27c3f87402afe2eba583b5765a4b1b83f613e983bfc19325b862e9aeb14" title="Copy SHA-256 of OmniFerry-Setup-3.0.1-x64.exe">SHA-256</button></div><div class="dlr" data-k="-win-x64.zip" style="--n:1"><a href="https://github.com/rhshourav/OmniFerry/releases/download/aw-v3.0.1/OmniFerry-3.0.1-win-x64.zip"><b>Portable zip</b><em class="sz">45.5 MB</em><small>Unzip and run. Nothing is installed.</small></a><button class="cp" type="button" data-h="e6a90b56a93da3335d60ed49b8bcc84e8d592069de8b3e1296560fdabcc5b1db" title="Copy SHA-256 of OmniFerry-3.0.1-win-x64.zip">SHA-256</button></div></div>
+      <div class="pl" id="pa"><h3>Android</h3><small>Android 10 or newer. Allow Install unknown apps when Android asks.</small><div class="dlr rec" data-k="-universal.apk" style="--n:0"><a href="https://github.com/rhshourav/OmniFerry/releases/download/aw-v3.0.1/OmniFerry-3.0.1-universal.apk"><b>Universal</b><em class="sz">60 MB</em><small>Any phone. Pick this if you are not sure.</small></a><button class="cp" type="button" data-h="2016b5e5cf72a063bf51a97fe70b94ca5686c8b4731b0eab2705888fca77528c" title="Copy SHA-256 of OmniFerry-3.0.1-universal.apk">SHA-256</button></div><div class="dlr" data-k="-arm64-v8a.apk" style="--n:1"><a href="https://github.com/rhshourav/OmniFerry/releases/download/aw-v3.0.1/OmniFerry-3.0.1-arm64-v8a.apk"><b>arm64-v8a</b><em class="sz">159.8 MB</em><small>Nearly every modern phone (64-bit ARM).</small></a><button class="cp" type="button" data-h="a10c07d9c862b160bc3a979a5974ead97be7155b60e5a3a37bfb463531b8eb98" title="Copy SHA-256 of OmniFerry-3.0.1-arm64-v8a.apk">SHA-256</button></div><div class="dlr" data-k="-armeabi-v7a.apk" style="--n:2"><a href="https://github.com/rhshourav/OmniFerry/releases/download/aw-v3.0.1/OmniFerry-3.0.1-armeabi-v7a.apk"><b>armeabi-v7a</b><em class="sz">59.8 MB</em><small>Older 32-bit ARM phones.</small></a><button class="cp" type="button" data-h="b4365d056544e7f60eb1d482506520e3db74667c38ea7c05bb88daca980c327f" title="Copy SHA-256 of OmniFerry-3.0.1-armeabi-v7a.apk">SHA-256</button></div><div class="dlr" data-k="-x86_64.apk" style="--n:3"><a href="https://github.com/rhshourav/OmniFerry/releases/download/aw-v3.0.1/OmniFerry-3.0.1-x86_64.apk"><b>x86_64</b><em class="sz">59.8 MB</em><small>Emulators, Chromebooks, some tablets.</small></a><button class="cp" type="button" data-h="39ac85d6f17fa5745ea3d64ea8b3bc7f62a9611c50a8e001da8d07cfc5a7aaa8" title="Copy SHA-256 of OmniFerry-3.0.1-x86_64.apk">SHA-256</button></div><div class="dlr" data-k="-x86.apk" style="--n:4"><a href="https://github.com/rhshourav/OmniFerry/releases/download/aw-v3.0.1/OmniFerry-3.0.1-x86.apk"><b>x86</b><em class="sz">59.8 MB</em><small>Old 32-bit Intel devices and emulators.</small></a><button class="cp" type="button" data-h="4d9c38f53dcda729ee1023c4363e6ddb44f2894c274bd9933d8e4160f9ce0848" title="Copy SHA-256 of OmniFerry-3.0.1-x86.apk">SHA-256</button></div></div>
+    </div>
+    <p class="vf">All checksums are also in <a href="https://github.com/rhshourav/OmniFerry/releases/download/aw-v3.0.1/SHA256SUMS.txt" data-k="SHA256SUMS.txt">SHA256SUMS.txt</a>. Android installs an update only over a copy signed with the same key.</p>
+    <a class="btn g" href="https://github.com/rhshourav/OmniFerry/issues/new/choose">Share feedback</a>
   </div>
 </section>
 </main>
@@ -344,13 +361,14 @@ const pg=$('#pg'),H=()=>document.documentElement.scrollHeight-innerHeight;
 addEventListener('scroll',()=>{pg.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,H()))+')'},{passive:true});
 const nl=[...document.querySelectorAll('nav .l')],spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section[id]').forEach(x=>spy.observe(x));
-/* latest release: latest.json (release pipeline) first, GitHub API as fallback; Windows installer and Android APKs */
-(async()=>{try{let w,as=[];
-try{const r=await fetch('latest.json',{cache:'no-cache'});if(!r.ok)throw 0;w=(await r.json()).windows}catch(e){}
-try{const rs=await (await fetch('https://api.github.com/repos/rhshourav/OmniFerry/releases?per_page=20')).json(),r=rs.find(x=>!x.draft&&!x.prerelease&&/^(aw|windows)-v/.test(x.tag_name));
-if(r){const a=r.assets.find(x=>/Setup-.*-x64\.exe$/.test(x.name));as=r.assets.filter(x=>/\.apk$/.test(x.name));if(!w&&a)w={version:r.tag_name.replace(/^(aw|windows)-v/,''),url:a.browser_download_url,size:a.size}}}catch(e){}
-if(w){document.querySelectorAll('[data-dl]').forEach(a=>a.href=w.url);$('#ver').textContent='Version '+w.version+' \u00b7 '+Math.round(w.size/1048576)+' MB';if(w.sha256)$('#sum').textContent='SHA-256: '+w.sha256}
-document.querySelectorAll('[data-apk]').forEach(a=>{const f=as.find(x=>x.name.endsWith('-'+a.dataset.apk+'.apk'));if(f)a.href=f.browser_download_url})}catch(e){}})();
+/* downloads: baked-in 3.0.1 links work without JS; the latest GitHub release refreshes links, sizes and checksums */
+const mb=n=>(n/1048576).toFixed(1).replace('.0','')+' MB';
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const t=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(b.dataset.h)}catch(e){const x=document.createElement('textarea');x.value=b.dataset.h;document.body.append(x);x.select();document.execCommand('copy');x.remove()}b.classList.add('ok');b.textContent='Copied';clearTimeout(b.k);b.k=setTimeout(()=>{b.classList.remove('ok');b.textContent=t},1600)}));
+const me=/Android/i.test(navigator.userAgent)?'pa':/Windows/i.test(navigator.userAgent)?'pw':'';if(me)$('#'+me).classList.add('me');
+if(me==='pa')document.querySelectorAll('a.btn.p[data-k="-x64.exe"]').forEach(a=>{a.dataset.k='-universal.apk';a.href=$('[data-k="-universal.apk"] a').href;if(/Windows/.test(a.textContent))a.textContent='Download for Android'});
+(async()=>{try{const r=await (await fetch('https://api.github.com/repos/rhshourav/OmniFerry/releases/latest')).json(),A=r.assets;if(!A)return;
+$('#ver').textContent='Version '+r.tag_name.replace(/^[a-z]+-v/,'')+'.';
+document.querySelectorAll('[data-k]').forEach(el=>{const f=A.find(x=>x.name.endsWith(el.dataset.k));if(!f)return;(el.matches('a')?el:el.querySelector('a')).href=f.browser_download_url;const z=el.querySelector('.sz'),c=el.querySelector('.cp');if(z)z.textContent=mb(f.size);if(c&&f.digest)c.dataset.h=f.digest.replace('sha256:','')})}catch(e){}})();
 </script>
 </body>
 </html>
