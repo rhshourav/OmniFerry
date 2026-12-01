@@ -43,14 +43,14 @@ nav{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;
 @keyframes drop{from{transform:translate(-50%,90px);opacity:0}}
 nav b{font-weight:650;letter-spacing:-.02em;display:flex;gap:8px;align-items:center}
 nav .l{font-size:14px;color:var(--mut);transition:color .2s}nav .l:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font:600 15px inherit;font-family:inherit;transition:transform .35s var(--spring),box-shadow .3s;border:0;cursor:pointer;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;line-height:1.2;font-family:inherit;position:relative;overflow:hidden;transition:transform .35s var(--spring),box-shadow .3s;border:0;cursor:pointer;color:var(--ink)}
 .btn.p{background:linear-gradient(135deg,#9a88ff,#6fb0ff);color:#fff;box-shadow:0 12px 30px -10px rgba(122,104,240,.8)}
 .btn.g{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(20px)}
 .btn.s{padding:8px 16px;font-size:14px}
 .btn:hover{transform:translateY(-2px) scale(1.04)}.btn:active{transform:scale(.96)}
 #th{width:36px;height:36px;padding:0;font-size:16px}
 section{max-width:1120px;margin:auto;padding:110px 24px 40px}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:100vh;padding-top:120px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:100vh;min-height:100svh;padding-top:120px}
 h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:1;letter-spacing:-.045em;font-weight:720}
 h1 .l{display:block;animation:up 1.1s var(--ease) both;animation-delay:calc(.25s + var(--i)*.14s)}
 @keyframes up{from{opacity:0;transform:translateY(40px);filter:blur(10px)}}
@@ -127,7 +127,7 @@ h2{font-size:clamp(2rem,4.6vw,3.4rem);letter-spacing:-.04em;line-height:1.05;fon
 .st span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-weight:700;color:#2b2550;background:linear-gradient(135deg,var(--lav),var(--sky));margin-bottom:18px;transition:transform .5s var(--spring)}
 .st:hover span{transform:rotate(-12deg) scale(1.15)}
 .st h3{font-size:22px;letter-spacing:-.03em}.st p{color:var(--mut);margin-top:6px;font-size:15px}
-.dl{margin:60px auto 0;max-width:1072px;padding:64px 28px;text-align:center;border-radius:40px;background:linear-gradient(135deg,rgba(205,188,255,.7),rgba(189,225,255,.7) 45%,rgba(180,240,218,.7));border:1px solid var(--line);position:relative;overflow:hidden;color:#1d1d2b}
+.dl{margin:60px auto 0;max-width:1072px;padding:64px 28px;text-align:center;border-radius:40px;background:linear-gradient(135deg,#d8ccff,#c6e4ff 45%,#bff2de);border:1px solid var(--line);position:relative;overflow:hidden;color:#1d1d2b}
 .dl h2{margin:auto}.dl p{margin:14px auto 28px;max-width:32em;color:#46465a}
 .dl .btn.g{color:#1d1d2b}
 .plat{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:14px;color:#46465a}
@@ -141,20 +141,57 @@ details[open] summary::after{transform:rotate(135deg)}
 details p{color:var(--mut);margin-top:10px;max-width:48em;animation:up .5s var(--ease)}
 footer{max-width:1120px;margin:70px auto 0;padding:30px 24px 140px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 footer div{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--ink)}
-.js .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
-.js .rv.in{opacity:1;transform:none}
-@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-bottom:60px}.stage{margin:20px 14px 40px}.grid{grid-template-columns:1fr 1fr}.c,.c.w{grid-column:span 2}.steps{grid-template-columns:1fr}nav .l{display:none}.ph{right:-8px}.chip.b{left:-8px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+.js .rv{opacity:0;translate:0 34px;scale:.98;transition:opacity .9s var(--ease),translate .9s var(--ease),scale .9s var(--ease),transform .5s var(--spring),box-shadow .5s;transition-delay:calc(var(--i,0)*90ms),calc(var(--i,0)*90ms),calc(var(--i,0)*90ms),0s,0s}
+.js .rv.in{opacity:1;translate:none;scale:none}
+.pg{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,#9a88ff,#6fb0ff,#5fe0b8);transform:scaleX(0);transform-origin:0 50%}
+nav .l{position:relative}nav .l.on{color:var(--ink)}
+nav .l::after{content:"";position:absolute;left:50%;bottom:-7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc);transform:scale(0);transition:transform .35s var(--spring)}
+nav .l.on::after{transform:scale(1)}
+.btn.p::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 5s 2.4s infinite}
+@keyframes sheen{30%,100%{transform:translateX(120%)}}
+.dev.off{grid-column:span 2;display:flex;align-items:center;gap:12px;border-style:dashed}
+.dev.off::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#b9b9c4;animation:dot 7s infinite}
+.dev.off small{display:grid}.dev.off small span{grid-area:1/1;animation:swap 7s infinite}.dev.off small span+span{animation-name:swap2}
+@keyframes swap{0%,45%{opacity:1}55%,100%{opacity:0}}@keyframes swap2{0%,45%{opacity:0}55%,100%{opacity:1}}
+@keyframes dot{0%,45%{background:#b9b9c4;box-shadow:none}55%,100%{background:#35c79c;box-shadow:0 0 0 6px rgba(53,199,156,.25)}}
+.q{display:flex;align-items:center;gap:18px}.qf{display:flex;gap:8px;flex:1}
+.qf i{width:34px;height:42px;border-radius:9px;background:linear-gradient(160deg,var(--lav),var(--sky));animation:send 6s var(--ease) infinite;animation-delay:calc(var(--k)*.15s)}
+@keyframes send{0%{opacity:0}6%,50%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateX(130px) scale(.3)}}
+.qd{flex:none;width:130px;display:flex;align-items:center;gap:10px;padding:14px;border-radius:18px;border:1.5px dashed var(--line);background:var(--card);font-size:14px;font-weight:600;animation:wake 6s infinite}
+.qd em{width:10px;height:10px;border-radius:50%;animation:dot 6s infinite}
+@keyframes wake{0%,45%{opacity:.55}55%,100%{opacity:1;border-color:var(--acc);border-style:solid}}
+.tap{display:flex;align-items:center;justify-content:center}
+.tp{width:54px;height:96px;border-radius:14px;border:2px solid var(--acc);background:var(--card);animation:meet 4.5s var(--ease) infinite}
+.tp+.tp{border-color:#35c79c;animation-name:meet2}
+@keyframes meet{0%,15%,100%{transform:translateX(-46px) rotate(-6deg)}40%,70%{transform:translateX(-3px)}}
+@keyframes meet2{0%,15%,100%{transform:translateX(46px) rotate(6deg)}40%,70%{transform:translateX(3px)}}
+.tap span{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid var(--acc);opacity:0;animation:ring 4.5s infinite}.tap span+span{animation-delay:.3s}
+@keyframes ring{0%,40%{transform:scale(1);opacity:0}42%{opacity:.7}75%,100%{transform:scale(7);opacity:0}}
+.tl{list-style:none;padding:0 0 0 34px;position:relative;display:grid;gap:28px;max-width:46em}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(var(--acc),#5fe0b8);transform:scaleY(0);transform-origin:top;transition:transform 1.8s .2s var(--ease)}
+.tl.in::before{transform:none}.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;border:2px solid var(--acc);background:var(--bg);transition:background .4s,box-shadow .4s}
+.tl.in li::before{background:var(--acc);box-shadow:0 0 0 6px rgba(122,104,240,.16)}
+.tl h3{font-size:20px;letter-spacing:-.02em}.tl p{color:var(--mut);font-size:15px;margin-top:4px;max-width:52ch}
+.dl .apk{border:0;padding:0;margin-top:26px}.dl summary{justify-content:center;font-size:15px}.dl summary::after{color:#4a3fb0}
+.apk ul{list-style:none;padding:0;display:grid;gap:8px;margin:14px auto 0;max-width:30em;text-align:left}
+.apk a{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.6);font-size:14px;transition:transform .35s var(--spring),background .2s}
+.apk a:hover{transform:translateX(4px);background:#fff}.apk a span{color:#46465a;text-align:right}
+:root{interpolate-size:allow-keywords}
+details::details-content{block-size:0;overflow:clip;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
+details[open]::details-content{block-size:auto}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-bottom:60px}.stage{margin:20px 14px 40px}.grid{grid-template-columns:1fr 1fr}.c,.c.w{grid-column:span 2}.steps{grid-template-columns:1fr}nav .l{display:none}nav{gap:14px}.ph{right:-8px}.chip.b{left:-8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;translate:none;scale:none}}
 </style>
 </head>
 <body>
-<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<i class="pg" id="pg" aria-hidden="true"></i><div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="orbs" aria-hidden="true"></div>
 <div class="waves" aria-hidden="true"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" style="--h:150px;--t:56s;--o:0.4;--f:var(--lav);--d:normal;--s:11s"><path d="M0 50C240 10 480 10 720 50S1200 90 1440 50C1680 10 1920 10 2160 50S2640 90 2880 50V120H0Z"/></svg><svg viewBox="0 0 2880 120" preserveAspectRatio="none" style="--h:120px;--t:40s;--o:0.38;--f:var(--sky);--d:reverse;--s:9s"><path d="M0 50C240 10 480 10 720 50S1200 90 1440 50C1680 10 1920 10 2160 50S2640 90 2880 50V120H0Z"/></svg><svg viewBox="0 0 2880 120" preserveAspectRatio="none" style="--h:90px;--t:28s;--o:0.45;--f:var(--mint);--d:normal;--s:7s"><path d="M0 50C240 10 480 10 720 50S1200 90 1440 50C1680 10 1920 10 2160 50S2640 90 2880 50V120H0Z"/></svg></div>
 
 <nav aria-label="Main">
   <b><span aria-hidden="true">⛴️</span>OmniFerry</b>
-  <a class="l" href="#features">Features</a><a class="l" href="#how">How it works</a><a class="l" href="#security">Security</a><a class="l" href="#faq">Help</a>
+  <a class="l" href="#features">Features</a><a class="l" href="#new">What's new</a><a class="l" href="#how">How it works</a><a class="l" href="#security">Security</a><a class="l" href="#faq">Help</a>
   <button type="button" class="btn g" id="th" aria-label="Toggle light and dark theme">☾</button>
   <a class="btn p s" href="https://github.com/rhshourav/OmniFerry/releases/latest" data-dl>Download</a>
 </nav>
@@ -166,9 +203,10 @@ footer div{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--ink)}
     <p class="sub">OmniFerry moves files and clipboard between your Windows PC and Android phone over your own Wi-Fi. Devices find each other, transfers survive interruptions, and nothing touches a server.</p>
     <div class="cta">
       <a class="btn p" href="https://github.com/rhshourav/OmniFerry/releases/latest" data-dl>Download for Windows</a>
+      <a class="btn g" href="#get">Get the Android app</a>
       <a class="btn g" href="https://github.com/rhshourav/OmniFerry">View on GitHub</a>
     </div>
-    <p class="note">Free. No account. Windows 10 and 11. Android is in development. <span id="ver"></span></p>
+    <p class="note">Free. No account. Windows 10 and 11, and Android 10 or newer. <span id="ver"></span></p>
   </div>
 
   <div class="stage" id="stage" aria-hidden="true">
@@ -178,6 +216,7 @@ footer div{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--ink)}
         <div class="devs">
           <div class="dev on"><b>Pixel 8</b><small>Android, paired</small></div>
           <div class="dev"><b>Living room PC</b><small>Windows</small></div>
+          <div class="dev off"><div><b>Work laptop</b><small><span>Offline, 1 file queued</span><span>Back online, sending</span></small></div></div>
         </div>
         <div class="tx">
           <div class="row"><span>Holiday Photos</span><span id="pct">0%</span></div>
@@ -209,7 +248,21 @@ footer div{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--ink)}
     <article class="c w rv"><h3>No app on the other end?</h3><p>Show a QR code. Their phone opens a web page to upload and download straight from the browser.</p><div class="viz"><div class="qr" id="qr"></div></div></article>
     <article class="c w rv" style="--i:1"><h3>Private by design</h3><p>Data goes straight between your devices over TLS. Unknown devices must be approved first.</p>
       <ul class="hs"><li style="--i:0">Encrypted connection opened</li><li style="--i:1">Device fingerprint matched</li><li style="--i:2">Signed handshake verified</li><li style="--i:3">You approved the transfer</li></ul></article>
+    <article class="c w rv"><h3>Offline devices keep a queue</h3><p>Paired devices stay listed when they drop off. Send anyway and the files go out the moment the device is back, at any address it has used.</p><div class="viz q"><div class="qf"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div><div class="qd"><em></em>Laptop</div></div></article>
+    <article class="c w rv" style="--i:1"><h3>Tap two phones to send</h3><p>Hold them together (NFC) or scan a code. It works with or without a shared Wi-Fi network.</p><div class="viz tap"><div class="tp"></div><div class="tp"></div><span></span><span></span></div></article>
   </div>
+</section>
+
+<section id="new">
+  <h2 class="rv">New in 3.0.1</h2>
+  <p class="lead rv">The first Android release, and a Windows app that copes better when the network doesn't.</p>
+  <ul class="tl rv">
+    <li><h3>OmniFerry for Android</h3><p>Send files, folders and clipboard text between phones and Windows PCs. Encrypted, with no account and no cloud.</p></li>
+    <li><h3>Offline devices stay listed</h3><p>Send to a paired device that's offline and the transfer waits in a queue until it reconnects.</p></li>
+    <li><h3>Remembered addresses</h3><p>Paired devices keep every Wi-Fi, Ethernet and VPN address they've used. Find them in Settings, under Paired devices.</p></li>
+    <li><h3>Faster, steadier discovery</h3><p>Sleeping or disconnected devices show as offline within seconds, and discovery recovers when you change networks. You can also hide nearby devices that aren't paired.</p></li>
+    <li><h3>Fixed: right-click sends from Explorer</h3><p>Files sent from the Windows right-click menu are no longer lost if OmniFerry is still starting.</p></li>
+  </ul>
 </section>
 
 <section id="how">
@@ -232,13 +285,16 @@ footer div{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--ink)}
   <div class="rv" style="margin-top:34px">
     <details><summary>A device doesn't show up</summary><p>Check both are on the same Wi-Fi. Guest networks and AP isolation block discovery. Use Connect by IP on the Devices page, or turn on Bluetooth discovery in Settings.</p></details>
     <details><summary>It can't connect after installing</summary><p>Allow OmniFerry on Private networks in Windows Security, under Firewall, then Allow an app.</p></details>
+    <details><summary>A paired device is offline</summary><p>Send anyway. The files wait in a queue and go out when the device is back.</p></details>
+    <details><summary>Android won't install the app</summary><p>Allow Install unknown apps for your browser or file manager when Android asks. An update installs only over a copy signed with the same key.</p></details>
     <details><summary>Transfers feel slow</summary><p>Wi-Fi is the limit. Try the 5 GHz band, or raise Parallel connections in Settings.</p></details>
   </div>
-  <div class="dl rv">
+  <div class="dl rv" id="get">
     <h2>Ready when you are.</h2>
     <p>Run the installer (no administrator needed). Prefer no installer? Each release also has a portable zip. Check the download against SHA256SUMS.txt if you like. <code id="sum" style="display:block;font-size:12px;margin-top:6px;word-break:break-all"></code></p>
-    <a class="btn p" href="https://github.com/rhshourav/OmniFerry/releases/latest" data-dl>Download for Windows</a> <a class="btn g" href="https://github.com/rhshourav/OmniFerry/issues/new/choose">Share feedback</a>
-    <div class="plat"><span>Windows 10 / 11: available</span><span class="soon">Android: in development</span></div>
+    <a class="btn p" href="https://github.com/rhshourav/OmniFerry/releases/latest" data-dl>Download for Windows</a> <a class="btn p" href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="universal">Download for Android</a> <a class="btn g" href="https://github.com/rhshourav/OmniFerry/issues/new/choose">Share feedback</a>
+    <details class="apk"><summary>Which Android file do I need?</summary><ul><li><a href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="arm64-v8a"><b>arm64-v8a</b><span>Nearly every modern phone</span></a></li><li><a href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="armeabi-v7a"><b>armeabi-v7a</b><span>Older 32-bit ARM phones</span></a></li><li><a href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="x86_64"><b>x86_64</b><span>Emulators, Chromebooks, some tablets</span></a></li><li><a href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="x86"><b>x86</b><span>Old 32-bit Intel devices and emulators</span></a></li><li><a href="https://github.com/rhshourav/OmniFerry/releases/latest" data-apk="universal"><b>universal</b><span>Any phone, larger. Pick this if unsure</span></a></li></ul></details>
+    <div class="plat"><span>Windows 10 / 11</span><span>Android 10 or newer</span></div>
   </div>
 </section>
 </main>
@@ -274,7 +330,7 @@ mk(qr,169,(e,i)=>{const x=i%13,y=(i/13|0);const f=[[0,0],[10,0],[0,10]].find(([a
 const map=$('#map'),N=96;mk(map,N);
 const cs=[...map.children],ord=[...Array(N).keys()].sort(()=>Math.random()-.5),pts=Array(40).fill(34);
 let p=0,hold=0;
-setInterval(()=>{
+setInterval(()=>{if(document.hidden)return;
   if(hold){if(--hold===0){p=0;cs.forEach(c=>c.classList.remove('on'))}}else{p=Math.min(100,p+.8+Math.random()*1.6);if(p>=100)hold=18}
   const n=Math.round(p/100*N);for(let i=0;i<N;i++)cs[ord[i]].classList.toggle('on',i<n);
   $('#pb').style.width=p+'%';$('#pct').textContent=Math.round(p)+'%';
@@ -283,12 +339,18 @@ setInterval(()=>{
   const d=pts.map((v,i)=>(i?'L':'M')+(i*300/39).toFixed(1)+' '+(54-v*1.05).toFixed(1)).join('');
   $('#ln').setAttribute('d',d);$('#ar').setAttribute('d',d+'L300 56L0 56Z');
 },120);
-/* latest release info: latest.json is written by the release pipeline; GitHub API is the fallback */
-(async()=>{try{let w;try{const r=await fetch('latest.json',{cache:'no-cache'});if(!r.ok)throw 0;w=(await r.json()).windows}catch(e){
-const rs=await (await fetch('https://api.github.com/repos/rhshourav/OmniFerry/releases?per_page=20')).json(),r=rs.find(x=>!x.draft&&!x.prerelease&&/^windows-v/.test(x.tag_name)),a=r&&r.assets.find(x=>/Setup-.*-x64\.exe$/.test(x.name));
-if(a)w={version:r.tag_name.replace('windows-v',''),url:a.browser_download_url,size:a.size}}
-if(!w)return;document.querySelectorAll('[data-dl]').forEach(a=>a.href=w.url);
-$('#ver').textContent='Version '+w.version+' \u00b7 '+Math.round(w.size/1048576)+' MB';if(w.sha256)$('#sum').textContent='SHA-256: '+w.sha256}catch(e){}})();
+/* scroll progress + active nav link */
+const pg=$('#pg'),H=()=>document.documentElement.scrollHeight-innerHeight;
+addEventListener('scroll',()=>{pg.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,H()))+')'},{passive:true});
+const nl=[...document.querySelectorAll('nav .l')],spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(x=>spy.observe(x));
+/* latest release: latest.json (release pipeline) first, GitHub API as fallback; Windows installer and Android APKs */
+(async()=>{try{let w,as=[];
+try{const r=await fetch('latest.json',{cache:'no-cache'});if(!r.ok)throw 0;w=(await r.json()).windows}catch(e){}
+try{const rs=await (await fetch('https://api.github.com/repos/rhshourav/OmniFerry/releases?per_page=20')).json(),r=rs.find(x=>!x.draft&&!x.prerelease&&/^(aw|windows)-v/.test(x.tag_name));
+if(r){const a=r.assets.find(x=>/Setup-.*-x64\.exe$/.test(x.name));as=r.assets.filter(x=>/\.apk$/.test(x.name));if(!w&&a)w={version:r.tag_name.replace(/^(aw|windows)-v/,''),url:a.browser_download_url,size:a.size}}}catch(e){}
+if(w){document.querySelectorAll('[data-dl]').forEach(a=>a.href=w.url);$('#ver').textContent='Version '+w.version+' \u00b7 '+Math.round(w.size/1048576)+' MB';if(w.sha256)$('#sum').textContent='SHA-256: '+w.sha256}
+document.querySelectorAll('[data-apk]').forEach(a=>{const f=as.find(x=>x.name.endsWith('-'+a.dataset.apk+'.apk'));if(f)a.href=f.browser_download_url})}catch(e){}})();
 </script>
 </body>
 </html>
