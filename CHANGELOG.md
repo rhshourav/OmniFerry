@@ -31,6 +31,9 @@ Write user-facing text only: this file is published to the public repository.
 - New option to hide nearby devices that are not paired.
 - More reliable device discovery: a device that went to sleep or left without saying goodbye now shows as offline
   within seconds, and discovery recovers on its own when you switch networks, reconnect Wi-Fi or connect a VPN.
+- OmniFerry checks for a newer version (press Ctrl+U, or see Settings, Updates). It can download the installer,
+  verify it against the published checksum and run it, but never installs anything until you click. The automatic
+  check can be switched off in the update window, and sends nothing but the app name and version.
 - Fixed: files sent from the Explorer right-click menu could be lost if OmniFerry was still starting.
 
 ## [windows 0.1.1] - 2026-11-16
